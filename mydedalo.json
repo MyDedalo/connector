@@ -1,0 +1,15 @@
+{
+  "kind": "connector",
+  "name": "example-sleep",
+  "title": "Example sleep",
+  "description": "A draft that shows the frame: it would bring in your nights from a service.",
+  "version": "0.1.0",
+  "author": "Your name",
+  "tags": ["sleep", "data-in"],
+  "licence": "MIT",
+  "min_app": "0.1.0",
+  "main": "connector.json",
+  "access": {"sleep": "add"},
+  "needs": ["An account at the service, and a key from its settings"],
+  "sends_out": ["To api.example.com: your key, and the days it asks for"]
+}

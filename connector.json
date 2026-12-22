@@ -1,0 +1,23 @@
+{
+  "draft": 1,
+  "hosts": ["api.example.com"],
+  "sign_in": {"kind": "key", "title": "Your key from Example", "header": "Authorization", "before": "Bearer "},
+  "every": "6_hours",
+  "asks": [
+    {
+      "path": "/v1/nights",
+      "query": {"from": "{since}", "to": "{until}"},
+      "list": "nights",
+      "next": {"query": "page", "from": "next_page"},
+      "makes": {
+        "type": "sleep",
+        "external_id": "id",
+        "fields": {
+          "start": "in_bed_at",
+          "end": "up_at",
+          "duration_s": {"from": "asleep_minutes", "times": 60}
+        }
+      }
+    }
+  ]
+}
